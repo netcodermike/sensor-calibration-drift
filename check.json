@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "app.mjs"
+  ],
+  "expected": {
+    "offset": 1,
+    "driftPerHour": 2,
+    "rmse": 0
+  }
+}
