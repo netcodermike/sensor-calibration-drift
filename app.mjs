@@ -13,12 +13,13 @@ function analyze({samples}){
   const offset=error-driftPerHour*time
   const rmse=Math.sqrt(points.reduce((s,[t,e])=>s+(e-offset-driftPerHour*t)**2,0)/n)
   if(![offset,driftPerHour,rmse].every(Number.isFinite))throw new Error('Sample range is too large')
-  return {offset,driftPerHour,rmse}
+  const maxAbsoluteError = points.reduce((max, [, e]) => Math.max(max, Math.abs(e)), 0)
+  return {maxAbsoluteError,offset,driftPerHour,rmse}
 }
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node app.mjs input.json')
-  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8')))))
+  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, '')))))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 2
